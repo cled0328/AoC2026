@@ -5,12 +5,10 @@
 using namespace std;
 long solve1(string path){
     fstream fin(path);
-    vector<int> inputs;
     int in;
     vector<pair<long,int>> cnt(1001);
-    for(int i=0;i<1001;i++)cnt[i].second=i;
+    for(int i=0;i<1000;i++)cnt[i].second=i;
     while(fin>>in){
-        inputs.push_back(in);
         cnt[in].first++;
     }
     sort(cnt.rbegin(),cnt.rend());
@@ -18,12 +16,10 @@ long solve1(string path){
 }
 long solve2(string path){
     fstream fin(path);
-    vector<int> inputs;
     int in;
     vector<pair<long,int>> cnt(1001);
-    for(int i=0;i<1001;i++)cnt[i].second=i;
+    for(int i=0;i<1000;i++)cnt[i].second=i;
     while(fin>>in){
-        inputs.push_back(in);
         cnt[in].first++;
     }
     sort(cnt.begin(),cnt.end());
