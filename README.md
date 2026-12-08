@@ -8,6 +8,7 @@ Some C++ solutions depend on
 
 ## Build
 
+```shell
 git clone https://github.com/atcoder/ac-library.git
-
 g++ -std=c++20 -O2 -I./ac-library 2026/day01.cpp
+```
