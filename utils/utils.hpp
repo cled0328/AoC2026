@@ -18,7 +18,7 @@ vector<long long> stoll(vector<string> s){
     return ret;
 }
 
-//returns one solution or a empty vector
+//returns one solution or an empty vector in case of contradiction
 vector<long double> gauss_elim(vector<vector<long double>> mat,vector<long double> y){
     int n=mat.size();
     int m=mat.front().size();
