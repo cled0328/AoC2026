@@ -5,13 +5,14 @@
 #include <fstream>
 using namespace std;
 
-char solve0(string seed,long long idx){
-    if(idx<seed.length())return seed[idx];
-    long long x=floor(sqrt((idx-seed.length())*2));
-    while(x*(x-1)/2+seed.length()>idx)x--;
-    while(x*(x+1)/2+seed.length()<=idx)x++;
-    long long rem=x*(x+1)/2+seed.length()-idx;
-    return solve0(seed,x+rem-2);
+char solve0(const string &seed,long long idx){
+    const long long slen=seed.length();
+    if(idx<slen)return seed[idx];
+    long long x=floor(sqrt((idx-slen)*2));
+    while(x*(x-1)/2+slen>idx)x--;
+    while(x*(x+1)/2+slen<=idx)x++;
+    long long rem=x*(x+1)/2+slen-1-idx;
+    return solve0(seed,x+rem-1);
 }
 
 tuple<string,int,int> input(string path){
