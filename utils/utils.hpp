@@ -60,12 +60,8 @@ vector<long double> gauss_elim(vector<vector<long double>> mat,vector<long doubl
             }
         }
         if(fst==m){
-            if(y[i]>1e-17)return {};
+            if(abs(y[i])>1e-17)return {};
             continue;
-        }
-        if(mat[i][fst]!=1){
-            for(int j=0;j<m;j++)cout<<mat[i][j]<<"\n";
-            cout<<mat[i][fst]<<"\n";
         }
         assert(mat[i][fst]==1);
         for(int j=0;j<i;j++){

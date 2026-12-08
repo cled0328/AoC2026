@@ -70,7 +70,7 @@ struct Graph{
     }
 
     void printcords(string qid){
-        int qidx=index[qid];
+        int qidx=index.at(qid);
         cout<<cords[0][qidx]<<","<<cords[1][qidx]<<"\n";
     }
 };
