@@ -68,15 +68,13 @@ long long solve1(string path){
     return ans;
 }
 
-
-
 pair<long long,string> solve_region2(vector<string> region){
     assert(!region.empty());
     const int n=region.size(),m=region.front().size();
     vector<vector<int>> dis=calc_dist(region,n,m);
     map<vector<pair<int,int>>,int> mdis;
     map<vector<pair<int,int>>,string> mpth;
-    auto compare=[](pair<int,vector<pair<int,int>>> x,pair<int,vector<pair<int,int>>> y){
+    auto compare=[](pair<int,vector<pair<int,int>>> &x,pair<int,vector<pair<int,int>>> &y){
         return x.first>y.first;
     };
     priority_queue<pair<int,vector<pair<int,int>>>,vector<pair<int,vector<pair<int,int>>>>,decltype(compare)> astar(compare); 
@@ -124,6 +122,7 @@ pair<long long,string> solve_region2(vector<string> region){
     }
     return {1,""};
 }
+
 long long solve2(string path){
     fstream fin(path);
     string in;
@@ -148,10 +147,9 @@ long long solve2(string path){
 
 int main(){
     cout<<"Part1:\n";
-    cout<<solve1("test0.txt")<<"\n";
-    cout<<solve1("input.txt")<<"\n";
+    cout<<"test0.txt: "<<solve1("test0.txt")<<"\n";
+    cout<<"input.txt: "<<solve1("input.txt")<<"\n";
     cout<<"Part2:\n";
-    cout<<solve2("test0.txt")<<"\n";
-    cout<<solve2("input.txt")<<"\n";
-        
+    cout<<"test0.txt:\n"<<solve2("test0.txt")<<"\n";
+    cout<<"input.txt:\n"<<solve2("input.txt")<<"\n";
 }
